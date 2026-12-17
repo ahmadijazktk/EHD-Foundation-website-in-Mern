@@ -5,6 +5,7 @@ export function useForm(initial, rules) {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
+  const [result, setResult] = useState(null);
 
   const onChange = (e) => {
     const { name, value } = e.target;
@@ -29,7 +30,7 @@ export function useForm(initial, rules) {
     }
     setStatus('submitting');
     try {
-      await onSubmit(values);
+      setResult((await onSubmit(values)) ?? null);
       setStatus('success');
       setValues(initial);
     } catch (err) {
@@ -38,7 +39,7 @@ export function useForm(initial, rules) {
     }
   };
 
-  const reset = () => { setValues(initial); setErrors({}); setStatus('idle'); };
+  const reset = () => { setValues(initial); setErrors({}); setStatus('idle'); setResult(null); };
 
-  return { values, errors, status, onChange, handleSubmit, reset };
+  return { values, errors, status, result, onChange, handleSubmit, reset };
 }

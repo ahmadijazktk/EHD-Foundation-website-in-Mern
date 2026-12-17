@@ -187,6 +187,8 @@
 @keyframes fpPulse { 0% { transform: scale(.92); opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
 .fp-success h2 { margin: 24px 0 8px; font: 700 clamp(1.5rem, 2.6vw, 1.9rem)/1.2 var(--serif); color: var(--ink); }
 .fp-success p { max-width: 420px; margin: 0 auto 24px; color: var(--mu); line-height: 1.7; }
+.fp-success p.fp-ref { margin: -8px auto 24px; padding: 10px 18px; width: fit-content; max-width: 100%; border: 1px dashed var(--b); border-radius: 10px; background: var(--tint); color: var(--ink); font-size: .92rem; }
+.fp-success p.fp-ref strong { color: var(--bd); letter-spacing: .02em; }
 .fp-success-acts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px; }
 .fp-ghost { padding: 12px 26px; border-radius: 999px; border: 1.5px solid var(--b); background: transparent; color: var(--bd); font: 600 .92rem var(--sans); cursor: pointer; transition: background .25s, color .25s; }
 .fp-ghost:hover { background: var(--b); color: #fff; }

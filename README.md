@@ -1,7 +1,7 @@
 # EHD Foundation – MERN website
 
 - `client/`: React frontend (Vite + React Router). **Built.**
-- `server/`: Express + MongoDB API. *Not started yet.*
+- `server/`: Express + MongoDB API (form storage + admin dashboard API). On Vercel it runs as one serverless function, `api/index.js`.
 
 ## Run the frontend
 
@@ -11,6 +11,31 @@ npm install
 npm run dev      # http://localhost:5173
 npm run build    # production build in client/dist
 ```
+
+## Run the API locally
+
+```bash
+cp .env.example .env   # fill in MONGODB_URI, ADMIN_USERNAME, ADMIN_PASSWORD, JWT_SECRET
+npm install
+npm run dev:api        # http://localhost:5000 (the Vite dev server proxies /api to it)
+```
+
+## Admin dashboard (`/admin`)
+
+Hidden page, not linked anywhere on the site: open `https://<site>/admin` and sign in.
+
+- Login is checked by the server; the username and password are the `ADMIN_USERNAME` / `ADMIN_PASSWORD`
+  environment variables (Vercel → Project → Settings → Environment Variables; redeploy after changing).
+- 5 wrong passwords from one IP lock that IP out for 15 minutes. Sessions last 12 hours.
+- Shows totals per form, entries grouped by day, filter by year / month, search, CSV export, delete.
+- Reference IDs: `HD-<D|V|C>-<DDMMYYYY>-<NN>`, e.g. `HD-D-17122026-01` = first donation on 17 Dec 2026
+  (Pakistan time). The counter restarts every day per form; deleted IDs are never reused.
+
+## Deploying (Vercel)
+
+`vercel.json` in the repo root builds `client/` and serves `api/index.js` for `/api/*`.
+Run `vercel deploy --prod` from the repo root. MongoDB Atlas → Network Access must allow
+`0.0.0.0/0`, because Vercel functions do not have fixed IP addresses.
 
 ## Images
 
@@ -35,4 +60,5 @@ They are **not** hot-linked from ehd.org.pk, because that server takes 15–40 s
 | The 9 projects | `data/projects.js` |
 | Pages | `pages/*.jsx` (Home sections in `components/home/`) |
 | Forms | `pages/Volunteer.jsx`, `pages/Collaboration.jsx`, `pages/Donation.jsx` |
-| Form submission | `services/api.js`. Set `VITE_API_URL` in `client/.env` once the API exists; forms POST to `/api/forms/<volunteer|collaboration|donation>` |
+| Form submission | `services/api.js`: saves to the API (gets the reference ID), then emails via Web3Forms with the form name and ID in the subject. The receiving inbox is set in the Web3Forms dashboard. |
+| Admin dashboard | `admin/` (lazy-loaded at `/admin`); API in `server/app.js` |

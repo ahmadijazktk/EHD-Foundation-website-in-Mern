@@ -23,7 +23,7 @@ const POINTS = [
 
 export default function Collaboration() {
   usePageTitle('Collaboration');
-  const { values, errors, status, onChange, handleSubmit, reset } = useForm(INITIAL, RULES);
+  const { values, errors, status, result, onChange, handleSubmit, reset } = useForm(INITIAL, RULES);
 
   return (
     <FormPage
@@ -51,7 +51,7 @@ export default function Collaboration() {
     >
       <FormCard icon="handshake" title="Collaboration Request" sub="Share your details and we will be in touch. All fields are required.">
         {status === 'success' ? (
-          <FormSuccess title="Thank you for reaching out!" onReset={reset}>
+          <FormSuccess title="Thank you for reaching out!" reference={result?.code} onReset={reset}>
             We have received your collaboration request and will get back to you soon.
           </FormSuccess>
         ) : (

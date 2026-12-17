@@ -22,7 +22,7 @@ const POINTS = [
 
 export default function Volunteer() {
   usePageTitle('Volunteer Registration');
-  const { values, errors, status, onChange, handleSubmit, reset } = useForm(INITIAL, RULES);
+  const { values, errors, status, result, onChange, handleSubmit, reset } = useForm(INITIAL, RULES);
 
   return (
     <FormPage
@@ -44,7 +44,7 @@ export default function Volunteer() {
     >
       <FormCard icon="hands" title="Volunteer Registration Form" sub="It only takes a minute. All fields are required.">
         {status === 'success' ? (
-          <FormSuccess title="Thank you for volunteering!" onReset={reset}>
+          <FormSuccess title="Thank you for volunteering!" reference={result?.code} onReset={reset}>
             We have received your registration. Our team will contact you soon.
           </FormSuccess>
         ) : (

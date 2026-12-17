@@ -1,0 +1,17 @@
+{
+  "name": "ehd-foundation",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "EHD Foundation website: React client (client/) and Express + MongoDB API (server/, served by api/ on Vercel).",
+  "scripts": {
+    "dev:api": "node --env-file=.env server/dev.js",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.12.0"
+  }
+}

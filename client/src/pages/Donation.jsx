@@ -141,7 +141,7 @@ const STEPS = [
 
 export default function Donation() {
   usePageTitle('Donation');
-  const { values, errors, status, onChange, handleSubmit, reset } = useForm(INITIAL, RULES);
+  const { values, errors, status, result, onChange, handleSubmit, reset } = useForm(INITIAL, RULES);
 
   return (
     <FormPage
@@ -169,7 +169,7 @@ export default function Donation() {
     >
       <FormCard icon="heart" title="Donation Form" sub="Tell us how you would like to give and our team will contact you. All fields are required.">
         {status === 'success' ? (
-          <FormSuccess title="JazakAllah for your support!" onReset={reset}>
+          <FormSuccess title="JazakAllah for your support!" reference={result?.code} onReset={reset}>
             We have received your details. Our team will contact you to complete your donation.
           </FormSuccess>
         ) : (

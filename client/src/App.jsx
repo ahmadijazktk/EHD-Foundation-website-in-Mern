@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
@@ -12,6 +13,9 @@ import Volunteer from './pages/Volunteer.jsx';
 import Collaboration from './pages/Collaboration.jsx';
 import Donation from './pages/Donation.jsx';
 import NotFound from './pages/NotFound.jsx';
+
+// Hidden dashboard at /admin (not linked anywhere). Loaded only when opened.
+const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
 
 export default function App() {
   return (

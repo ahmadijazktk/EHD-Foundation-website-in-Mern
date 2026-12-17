@@ -77,12 +77,15 @@ export function FormError({ status }) {
   );
 }
 
-export function FormSuccess({ title, children, onReset }) {
+export function FormSuccess({ title, children, reference, onReset }) {
   return (
     <div className="fp-success" role="status">
       <span className="fp-success-ico"><Icon name="check" size={34} /></span>
       <h2>{title}</h2>
       <p>{children}</p>
+      {reference && (
+        <p className="fp-ref">Your reference ID: <strong>{reference}</strong></p>
+      )}
       <div className="fp-success-acts">
         <button type="button" className="fp-ghost" onClick={onReset}>Submit another response</button>
         <Link to="/" className="fp-textlink">Back to home</Link>
