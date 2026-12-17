@@ -37,6 +37,21 @@ Hidden page, not linked anywhere on the site: open `https://<site>/admin` and si
 Run `vercel deploy --prod` from the repo root. MongoDB Atlas → Network Access must allow
 `0.0.0.0/0`, because Vercel functions do not have fixed IP addresses.
 
+## Deploying (any Node.js host: VPS, cPanel/Hostinger Node app, Render, Railway)
+
+Needs Node.js 22.9 or newer. One process serves both the website and the API.
+
+```bash
+npm install
+npm --prefix client install
+npm run build          # builds client/dist
+npm start              # http://localhost:5000 (set PORT to change)
+```
+
+Put the environment variables in `.env` next to `package.json`, or set them in the host's panel.
+Startup file / entry point: `server/start.js`. Allow the server's IP (or `0.0.0.0/0`) in
+MongoDB Atlas → Network Access.
+
 ## Images
 
 All images are served from `client/public/media/` as optimised WebP copies.
