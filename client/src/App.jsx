@@ -20,6 +20,7 @@ const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
 export default function App() {
   return (
     <Routes>
+      <Route path="admin/*" element={<Suspense fallback={null}><AdminApp /></Suspense>} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
